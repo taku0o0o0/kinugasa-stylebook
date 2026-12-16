@@ -102,7 +102,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .scene{position:relative;flex:1;margin:0 -1cqw}
 .scene .arch{position:absolute;left:50%;top:2%;bottom:0;width:56%;transform:translateX(-50%);border-radius:999px 999px 0 0;background:var(--roseL)}
 .scene .floor{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink)}
-.chara{position:absolute;left:50%;bottom:1%;height:94%;aspect-ratio:200/410;transform:translateX(-50%)}
+.chara{position:absolute;left:50%;bottom:1%;height:97%;aspect-ratio:200/505;transform:translateX(-50%)}
 .chara img{width:100%;height:100%;display:block}
 .hit{position:absolute;border-radius:12px;transition:background .15s}
 .hit:hover,.hit:focus-visible{background:rgba(255,255,255,.35);outline:none}
@@ -153,9 +153,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* nav */
 .nav{display:flex;align-items:center;gap:8px;width:min(94vw, calc((100dvh - 86px) * .68))}
-.nav button{height:40px;min-width:40px;padding:0 14px;font-size:14px;border-radius:99px;background:var(--paper);box-shadow:0 1px 3px rgba(60,40,30,.18)}
-.nav button:disabled{opacity:.35}
-.nav .count{flex:1;text-align:center;font-size:12px;letter-spacing:.14em;color:var(--ink)}
+.nav{justify-content:space-between;font-family:"Cormorant Garamond",serif;font-style:italic;font-variant-numeric:lining-nums}
+.nav button{font-size:15px;color:var(--ink);padding:8px 4px;letter-spacing:.02em;border-bottom:1px solid transparent;transition:opacity .2s}
+.nav button:hover{border-bottom-color:var(--ink)}
+.nav button:disabled{opacity:0;pointer-events:none}
+.nav .mid{display:flex;align-items:baseline;gap:10px}
+.nav .mid button{font-size:13px;color:var(--ink2)}
+.nav .count{font-size:12px;color:var(--ink2);font-style:normal;letter-spacing:.12em}
 
 /* modal */
 .modal{position:fixed;inset:0;display:grid;place-items:end center;background:rgba(45,32,24,.42);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
@@ -267,14 +271,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
             <div class="floor"></div>
             <div class="chara">
               <img src="img/character.svg" alt="コーデのイラスト">
-              <button class="hit" data-item="tops"    aria-label="トップス"     style="left:14%;top:29%;width:72%;height:25%"></button>
-              <button class="hit" data-item="bottoms" aria-label="ボトムス"     style="left:20%;top:54%;width:60%;height:36%"></button>
-              <button class="hit" data-item="shoes"   aria-label="靴"           style="left:15%;top:90%;width:70%;height:9%"></button>
-              <button class="hit" data-item="acc"     aria-label="アクセサリー" style="left:12%;top:58%;width:16%;height:8%"></button>
+              <button class="hit" data-item="tops"    aria-label="トップス"     style="left:23%;top:18%;width:54%;height:28%"></button>
+              <button class="hit" data-item="bottoms" aria-label="ボトムス"     style="left:24%;top:46%;width:54%;height:47%"></button>
+              <button class="hit" data-item="shoes"   aria-label="靴"           style="left:20%;top:92.5%;width:63%;height:6%"></button>
+              <button class="hit" data-item="acc"     aria-label="アクセサリー" style="left:20%;top:43.5%;width:18%;height:6%"></button>
             </div>
-            <button class="tag l" data-item="tops"    style="left:0;top:34%"><span class="k">Tops</span><span class="v">ピンクスウェット</span><span class="dot"></span></button>
-            <button class="tag l" data-item="acc"     style="left:0;top:58%"><span class="k">Accessory</span><span class="v">ブレスレット</span><span class="dot"></span></button>
-            <button class="tag r" data-item="bottoms" style="right:0;top:64%"><span class="k">Bottoms</span><span class="v">手刺繍デニム</span><span class="dot"></span></button>
+            <button class="tag l" data-item="tops"    style="left:0;top:24%"><span class="k">Tops</span><span class="v">ピンクスウェット</span><span class="dot"></span></button>
+            <button class="tag l" data-item="acc"     style="left:0;top:44%"><span class="k">Accessory</span><span class="v">ブレスレット</span><span class="dot"></span></button>
+            <button class="tag r" data-item="bottoms" style="right:0;top:56%"><span class="k">Bottoms</span><span class="v">手刺繍デニム</span><span class="dot"></span></button>
             <button class="tag r" data-item="shoes"   style="right:0;top:86%"><span class="k">Shoes</span><span class="v">スニーカー</span><span class="dot"></span></button>
           </div>
           <p class="hint">気になるアイテムをタップしてね</p>
@@ -345,10 +349,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </div>
 
   <nav class="nav">
-    <button class="px" id="prev" aria-label="前のページ">◀</button>
-    <button class="px" id="tocBtn">目次</button>
-    <div class="count" id="count">表紙</div>
-    <button class="px" id="next" aria-label="次のページ">▶</button>
+    <button id="prev">← back page</button>
+    <div class="mid"><button id="tocBtn">contents</button><span class="count" id="count"></span></div>
+    <button id="next">next page →</button>
   </nav>
 </div>
 
@@ -409,8 +412,7 @@ function render() {
   $('prev').disabled = cur === 0;
   $('next').disabled = cur === N - 1;
   const t = pages[cur].dataset.title;
-  $('count').textContent = (cur === 0 || cur === N - 1) ? t : `P.${cur} ／ ${t}`;
-  history.replaceState(null, '', cur ? '#p' + cur : location.pathname);
+  $('count').textContent = String(cur).padStart(2, '0') + ' / ' + String(N - 1).padStart(2, '0');
 }
 function go(n) {
   n = Math.max(0, Math.min(N - 1, n));
@@ -482,8 +484,7 @@ let tt;
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 1600); }
 
 /* deep link #p4 */
-const m = location.hash.match(/^#p(\d+)$/);
-if (m) cur = Math.min(N - 1, +m[1]);
+if (location.hash) history.replaceState(null, '', location.pathname);
 pages.forEach(p => p.style.transition = 'none');
 render();
 requestAnimationFrame(() => requestAnimationFrame(() => pages.forEach(p => p.style.transition = '')));
