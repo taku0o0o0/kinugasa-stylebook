@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>「衣」笠スタイルブック｜中央広場編</title>
+<meta name="description" content="衣笠キャンパスの学生の“思い出アイテム”をあつめたスタイルブック。Vol.1 中央広場編。">
+<meta property="og:title" content="「衣」笠スタイルブック｜中央広場編">
+<meta property="og:description" content="衣笠キャンパスの学生の“思い出アイテム”をあつめたスタイルブック。">
+<link rel="icon" href="img/icon_tops.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Shippori+Mincho+B1:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f2ea; --paper2:#efe7da; --ink:#3d2e26; --ink2:#8a7768; --line:#d9cdbd;
+  --rose:#d9a0a8; --roseL:#f3e1df; --roseD:#b25d6e; --denim:#5574a3; --gold:#c9952a; --sage:#a9b8a0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;color:var(--ink);background:#e6ddd0;overflow:hidden;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+img{-webkit-user-drag:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.serif,.eyebrow,.folio,.toc .no,.toc .pg,.chapter .num,.cover .top,.win .visual .no{font-variant-numeric:lining-nums}
+.serif{font-family:"Cormorant Garamond",serif}
+.mincho{font-family:"Shippori Mincho B1",serif}
+.stage{height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px 8px calc(10px + env(safe-area-inset-bottom))}
+
+/* book */
+.bookwrap{position:relative;width:min(94vw, calc((100dvh - 86px) * .68));aspect-ratio:.68}
+.bookwrap::before,.bookwrap::after{content:"";position:absolute;top:5px;bottom:-4px;right:-6px;width:100%;background:#ece4d6;border-radius:2px 6px 6px 2px;box-shadow:0 1px 0 #d4c8b6;z-index:0}
+.bookwrap::after{top:2px;bottom:-2px;right:-3px;background:#f4eee4}
+.book{position:absolute;inset:0;perspective:1800px;overflow:hidden;border-radius:2px 5px 5px 2px;z-index:1;container-type:inline-size;
+  box-shadow:0 18px 40px -12px rgba(70,50,30,.35),0 2px 6px rgba(70,50,30,.12)}
+.page{position:absolute;inset:0;background:var(--paper);transform-origin:left center;transition:transform .8s cubic-bezier(.45,.05,.3,1);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.page::before{content:"";position:absolute;inset:0 auto 0 0;width:6%;pointer-events:none;z-index:5;background:linear-gradient(90deg,rgba(80,55,35,.14),rgba(80,55,35,0))}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(40,25,15,.18));opacity:0;transition:opacity .8s}
+.page.flipped{transform:rotateY(-178deg);pointer-events:none}
+.page.flipped::after{opacity:1}
+.inner{position:absolute;inset:0;padding:8cqw 8cqw 10cqw 9cqw;display:flex;flex-direction:column}
+.folio{position:absolute;bottom:4cqw;left:9cqw;right:8cqw;display:flex;justify-content:space-between;font-size:2.7cqw;color:var(--ink2);letter-spacing:.18em;font-family:"Cormorant Garamond",serif}
+
+/* type */
+.eyebrow{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:4cqw;color:var(--roseD);letter-spacing:.04em}
+.h2{font-family:"Shippori Mincho B1",serif;font-weight:500;font-size:8cqw;margin:1cqw 0 5cqw;line-height:1.3}
+.rule{height:1px;background:var(--ink);opacity:.8;margin-bottom:5cqw}
+.lead{font-size:3.7cqw;line-height:2.1;letter-spacing:.03em}
+.lead em{font-style:normal;color:var(--roseD)}
+
+/* cover */
+.cover .inner{padding:7cqw 8cqw 8cqw 9cqw}
+.cover .top{display:flex;justify-content:space-between;font-family:"Cormorant Garamond",serif;font-size:3.2cqw;letter-spacing:.25em;border-bottom:1px solid var(--ink);padding-bottom:2cqw}
+.cover .mast{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:13.4cqw;letter-spacing:.02em;line-height:.95;margin-top:4cqw}
+.cover .mast i{font-weight:400;color:var(--roseD)}
+.cover h1{font-family:"Shippori Mincho B1",serif;font-weight:500;font-size:6.2cqw;margin-top:3cqw;letter-spacing:.1em;display:flex;align-items:center}
+.cover h1 .kinu{display:inline-grid;place-items:center;width:10cqw;height:10cqw;border-radius:50%;background:var(--rose);color:#fff;font-size:6cqw;letter-spacing:0}
+.cover .hero{flex:1;position:relative;margin:2cqw -8cqw 0 -9cqw}
+.cover .arch{position:absolute;left:50%;bottom:0;width:58cqw;height:92%;transform:translateX(-50%);border-radius:29cqw 29cqw 0 0;background:var(--roseL)}
+.cover .hero img{position:absolute;left:50%;bottom:2%;height:92%;transform:translateX(-50%)}
+.cover .side{position:absolute;font-size:2.9cqw;line-height:1.7;letter-spacing:.06em}
+.cover .side b{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:4.6cqw;color:var(--roseD);letter-spacing:0}
+.cover .s1{left:9cqw;top:14%}.cover .s2{right:8cqw;top:40%;text-align:right}.cover .s3{left:9cqw;top:66%}
+.cover .bottom{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--ink);padding-top:2.4cqw}
+.cover .bottom .ch{font-family:"Shippori Mincho B1",serif;font-size:5cqw}
+.cover .bottom .tap{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:3.6cqw;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+/* intro */
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:2.4cqw;margin-top:auto}
+.slot{text-align:center;font-family:"Cormorant Garamond",serif;font-size:2.8cqw;letter-spacing:.12em}
+.slot div{aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;margin-bottom:1.6cqw;border:1px solid var(--line)}
+.slot img{width:66%}
+.slot.lock div{background:transparent;border:1px dashed var(--ink2);color:var(--ink2);font-size:5cqw}
+.slot.lock{color:var(--ink2)}
+
+/* toc */
+.toc{list-style:none}
+.toc li{border-top:1px solid var(--line)}
+.toc li:last-child{border-bottom:1px solid var(--line)}
+.toc button{width:100%;display:flex;align-items:center;gap:4cqw;padding:3.6cqw 1cqw;text-align:left}
+.toc .no{font-family:"Cormorant Garamond",serif;font-size:7cqw;line-height:1;width:9cqw;color:var(--roseD)}
+.toc .t{flex:1;font-family:"Shippori Mincho B1",serif;font-size:4.8cqw}
+.toc .t small{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:2.8cqw;color:var(--ink2);margin-top:1cqw;letter-spacing:.05em}
+.toc .pg{font-family:"Cormorant Garamond",serif;font-size:3.6cqw}
+.toc .pg::after{content:"  →"}
+.toc .soon{opacity:.55}
+.toc .soon .no{color:var(--ink2)}
+.chip{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:3cqw;border:1px solid currentColor;border-radius:99px;padding:.4cqw 2.4cqw;white-space:nowrap}
+.toc-note{font-size:2.8cqw;color:var(--ink2);margin-top:auto;line-height:1.8}
+
+/* chapter */
+.chapter{background:var(--roseL)}
+.chapter .inner{justify-content:center}
+.chapter .num{font-family:"Cormorant Garamond",serif;font-size:42cqw;line-height:.8;color:#fff;font-weight:500;margin-left:-1cqw}
+.chapter h2{font-family:"Shippori Mincho B1",serif;font-weight:500;font-size:11cqw;margin:4cqw 0 2cqw;letter-spacing:.06em}
+.chapter .en{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:5cqw;color:var(--roseD)}
+.chapter p{font-size:3.5cqw;line-height:2;margin-top:6cqw;border-left:1px solid var(--ink);padding-left:4cqw}
+
+/* coordinate */
+.scene{position:relative;flex:1;margin:0 -1cqw}
+.scene .arch{position:absolute;left:50%;top:2%;bottom:0;width:56%;transform:translateX(-50%);border-radius:999px 999px 0 0;background:var(--roseL)}
+.scene .floor{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink)}
+.chara{position:absolute;left:50%;bottom:1%;height:94%;aspect-ratio:200/410;transform:translateX(-50%)}
+.chara img{width:100%;height:100%;display:block}
+.hit{position:absolute;border-radius:12px;transition:background .15s}
+.hit:hover,.hit:focus-visible{background:rgba(255,255,255,.35);outline:none}
+.tag{position:absolute;display:flex;flex-direction:column;gap:.4cqw;text-align:left;padding:1.6cqw 2.4cqw;background:#fff;border-radius:2px;box-shadow:0 2px 10px rgba(60,40,30,.12);transition:transform .15s}
+.tag:hover{transform:translateY(-2px)}
+.tag .k{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:3.4cqw;color:var(--roseD);line-height:1}
+.tag .v{font-size:2.7cqw;white-space:nowrap}
+.tag .dot{position:absolute;top:50%;width:2cqw;height:2cqw;border-radius:50%;background:var(--roseD);transform:translateY(-50%);box-shadow:0 0 0 0 rgba(178,93,110,.5);animation:ping 1.8s infinite}
+.tag.l .dot{right:-4.5cqw}.tag.r .dot{left:-4.5cqw}
+.tag::after{content:"";position:absolute;top:50%;width:3.5cqw;border-top:1px solid var(--roseD)}
+.tag.l::after{left:100%}.tag.r::after{right:100%}
+@keyframes ping{70%{box-shadow:0 0 0 2.4cqw rgba(178,93,110,0)}100%{box-shadow:0 0 0 0 rgba(178,93,110,0)}}
+.hint{text-align:center;font-size:3cqw;margin-top:3cqw;color:var(--ink2);letter-spacing:.08em}
+
+/* items */
+.items{display:grid;grid-template-columns:1fr 1fr;gap:3cqw 3.4cqw}
+.item{display:flex;flex-direction:column;text-align:left;transition:transform .15s}
+.item:active{transform:scale(.98)}
+.item .ic{aspect-ratio:1.5;background:#fff;display:grid;place-items:center;border-radius:2px;position:relative}
+.item .ic img{width:58%}
+.item .ic::after{content:"＋";position:absolute;right:2cqw;bottom:1.5cqw;font-size:3cqw;color:var(--roseD)}
+.item .cat{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:3.4cqw;color:var(--roseD);margin-top:1.8cqw}
+.item .nm{font-size:3cqw;margin-top:.4cqw;line-height:1.45}
+.item.soon{grid-column:1/-1;flex-direction:row;align-items:center;gap:3cqw;border:1px dashed var(--ink2);padding:2.6cqw 3cqw;color:var(--ink2)}
+.item.soon .cat{margin:0;color:var(--ink2)}
+.item.soon .txt{flex:1}
+
+/* coming soon */
+.soonpage{background:var(--paper2)}
+.soonpage .inner{align-items:center;text-align:center}
+.soonpage .eyebrow{margin-top:3cqw}
+.soonpage h2{font-family:"Shippori Mincho B1",serif;font-weight:500;font-size:9cqw;margin:1cqw 0 2cqw;letter-spacing:.06em}
+.soonpage .sil{flex:1;width:100%;position:relative}
+.soonpage .sil .arch{position:absolute;left:50%;top:4%;bottom:0;width:52%;transform:translateX(-50%);border-radius:999px 999px 0 0;border:1px dashed var(--ink2)}
+.soonpage .sil img{position:absolute;left:50%;bottom:0;height:86%;transform:translateX(-50%);filter:grayscale(1) brightness(1.15) opacity(.22)}
+.soonpage .cs{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:9cqw;line-height:1;margin-top:4cqw;color:var(--roseD)}
+.soonpage p{font-size:3.2cqw;line-height:1.9;color:var(--ink2);margin-top:3cqw}
+
+/* back */
+.back{background:var(--ink);color:var(--paper)}
+.back .inner{align-items:center;text-align:center;justify-content:center;gap:5cqw}
+.back .eyebrow{color:var(--rose)}
+.back h2{font-family:"Shippori Mincho B1",serif;font-weight:500;font-size:6.4cqw;line-height:1.6;letter-spacing:.06em}
+.back .qr{width:42cqw;padding:3cqw;background:#fff;border-radius:2px}
+.back .qr img{width:100%;display:block}
+.back p{font-size:3cqw;line-height:1.9;opacity:.75}
+.back .again{font-size:3.2cqw;padding:2cqw 5cqw;border:1px solid var(--paper);border-radius:99px}
+
+/* nav */
+.nav{display:flex;align-items:center;gap:8px;width:min(94vw, calc((100dvh - 86px) * .68))}
+.nav button{height:40px;min-width:40px;padding:0 14px;font-size:14px;border-radius:99px;background:var(--paper);box-shadow:0 1px 3px rgba(60,40,30,.18)}
+.nav button:disabled{opacity:.35}
+.nav .count{flex:1;text-align:center;font-size:12px;letter-spacing:.14em;color:var(--ink)}
+
+/* modal */
+.modal{position:fixed;inset:0;display:grid;place-items:end center;background:rgba(45,32,24,.42);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal.open{opacity:1;pointer-events:auto}
+.win{width:min(100vw,460px);max-height:88dvh;display:flex;flex-direction:column;background:var(--paper);border-radius:18px 18px 0 0;transform:translateY(30px);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom)}
+@media (min-width:600px){.modal{place-items:center}.win{border-radius:6px}}
+.modal.open .win{transform:none}
+.win .grab{width:40px;height:4px;border-radius:9px;background:var(--line);margin:10px auto 0}
+.win .x{z-index:3;position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:#fff;font-size:15px;box-shadow:0 1px 4px rgba(60,40,30,.15)}
+.win .body{padding:14px 22px 8px;overflow:auto;-webkit-overflow-scrolling:touch;position:relative}
+.win .visual{background:#fff;border-radius:4px;display:grid;place-items:center;height:min(170px,24dvh);margin:6px 0 16px;position:relative}
+.win .visual img{height:min(126px,18dvh);width:auto}
+.win .visual .no{position:absolute;left:12px;top:8px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;color:var(--ink2)}
+.win .cat{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:var(--roseD)}
+.win h3{font-family:"Shippori Mincho B1",serif;font-weight:500;font-size:22px;line-height:1.4;margin:2px 0 12px}
+.win .stats{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.win .stats li{padding:8px 4px;font-size:11px;color:var(--ink2);text-align:center}
+.win .stats li+li{border-left:1px solid var(--line)}
+.win .stats b{display:block;font-weight:500;font-size:14px;color:var(--ink);margin-top:2px}
+.win .story{margin:16px 0 6px;font-size:15px;line-height:2.05;white-space:pre-line;letter-spacing:.02em}
+.win .foot{display:flex;gap:10px;padding:12px 22px 16px}
+.win .foot button{flex:1;height:44px;border-radius:99px;font-size:14px;border:1px solid var(--ink)}
+.win .foot .next{background:var(--ink);color:var(--paper)}
+
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;transition:.25s;z-index:60;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bookwrap">
+    <div class="book" id="book">
+
+      <!-- 0 cover -->
+      <section class="page cover" data-title="表紙">
+        <div class="inner">
+          <div class="top"><span>VOL.01</span><span>2026 WINTER</span></div>
+          <div class="mast">Kinugasa<br><i>Style Book</i></div>
+          <h1>「<span class="kinu">衣</span>」笠スタイルブック</h1>
+          <div class="hero">
+            <div class="arch"></div>
+            <img src="img/character.svg" alt="中央広場コーデのイラスト">
+            <div class="side s1"><b>Memories</b>思い出アイテムで<br>つくる1コーデ</div>
+            <div class="side s2"><b>4 items</b>トップス／ボトムス<br>シューズ／アクセ</div>
+            <div class="side s3"><b>Stories</b>服にまつわる<br>ちょっといい話</div>
+          </div>
+          <div class="bottom"><span class="ch">中央広場編</span><span class="tap">tap to open →</span></div>
+        </div>
+      </section>
+
+      <!-- 1 intro -->
+      <section class="page" data-title="はじめに">
+        <div class="inner">
+          <div class="eyebrow">Introduction</div>
+          <h2 class="h2">はじめに</h2>
+          <div class="rule"></div>
+          <p class="lead">
+            衣笠キャンパスの<em>「衣」</em>に着目して、<br>
+            学生たちの<em>“思い出アイテム”</em>をあつめました。<br><br>
+            人生ではじめての衝動買い。<br>受験をいっしょに乗りこえた服。<br>授業でつくった、世界に一本のデニム。<br><br>
+            身につけるものには、<br>その人らしさが少しずつ詰まっています。
+          </p>
+          <div class="slots">
+            <div class="slot"><div><img src="img/icon_tops.svg" alt=""></div>TOPS</div>
+            <div class="slot"><div><img src="img/icon_bottoms.svg" alt=""></div>BOTTOMS</div>
+            <div class="slot"><div><img src="img/icon_shoes.svg" alt=""></div>SHOES</div>
+            <div class="slot"><div><img src="img/icon_acc.svg" alt=""></div>ACC</div>
+            <div class="slot lock"><div>?</div>OUTER</div>
+          </div>
+        </div>
+        <div class="folio"><span>KINUGASA STYLE BOOK</span><span>01</span></div>
+      </section>
+
+      <!-- 2 toc -->
+      <section class="page" data-title="目次">
+        <div class="inner">
+          <div class="eyebrow">Contents</div>
+          <h2 class="h2">目次</h2>
+          <ul class="toc">
+            <li><button data-go="3"><span class="no">01</span><span class="t">中央広場編<small>4つの思い出アイテムで1コーデ</small></span><span class="pg">P.03</span></button></li>
+            <li><button data-go="5"><span class="no">—</span><span class="t">アイテム図鑑<small>中央広場編のアイテム一覧</small></span><span class="pg">P.05</span></button></li>
+            <li><button class="soon" data-go="6"><span class="no">02</span><span class="t">充光館編<small>Coming soon…</small></span><span class="chip">soon</span></button></li>
+            <li><button class="soon" data-go="7"><span class="no">03</span><span class="t">存心館編<small>Coming soon…</small></span><span class="chip">soon</span></button></li>
+            <li><button class="soon" data-go="8"><span class="no">04</span><span class="t">図書館編<small>Coming soon…</small></span><span class="chip">soon</span></button></li>
+          </ul>
+          <p class="toc-note">項目をタップするとそのページへ。<br>左右スワイプ・画面の端タップでもめくれます。</p>
+        </div>
+        <div class="folio"><span>KINUGASA STYLE BOOK</span><span>02</span></div>
+      </section>
+
+      <!-- 3 chapter 01 -->
+      <section class="page chapter" data-title="中央広場編">
+        <div class="inner">
+          <div class="num">01</div>
+          <div class="en">Chapter one — Central Plaza</div>
+          <h2>中央広場編</h2>
+          <p>衣笠キャンパスのまんなかで、<br>4人の思い出アイテムを<br>ひとつのコーデにしてみました。</p>
+        </div>
+        <div class="folio"><span>KINUGASA STYLE BOOK</span><span>03</span></div>
+      </section>
+
+      <!-- 4 coordinate -->
+      <section class="page" data-title="中央広場コーデ">
+        <div class="inner">
+          <div class="eyebrow">Coordinate</div>
+          <h2 class="h2" style="margin-bottom:3cqw">中央広場コーデ</h2>
+          <div class="scene">
+            <div class="arch"></div>
+            <div class="floor"></div>
+            <div class="chara">
+              <img src="img/character.svg" alt="コーデのイラスト">
+              <button class="hit" data-item="tops"    aria-label="トップス"     style="left:14%;top:29%;width:72%;height:25%"></button>
+              <button class="hit" data-item="bottoms" aria-label="ボトムス"     style="left:20%;top:54%;width:60%;height:36%"></button>
+              <button class="hit" data-item="shoes"   aria-label="靴"           style="left:15%;top:90%;width:70%;height:9%"></button>
+              <button class="hit" data-item="acc"     aria-label="アクセサリー" style="left:12%;top:58%;width:16%;height:8%"></button>
+            </div>
+            <button class="tag l" data-item="tops"    style="left:0;top:34%"><span class="k">Tops</span><span class="v">ピンクスウェット</span><span class="dot"></span></button>
+            <button class="tag l" data-item="acc"     style="left:0;top:58%"><span class="k">Accessory</span><span class="v">ブレスレット</span><span class="dot"></span></button>
+            <button class="tag r" data-item="bottoms" style="right:0;top:64%"><span class="k">Bottoms</span><span class="v">手刺繍デニム</span><span class="dot"></span></button>
+            <button class="tag r" data-item="shoes"   style="right:0;top:86%"><span class="k">Shoes</span><span class="v">スニーカー</span><span class="dot"></span></button>
+          </div>
+          <p class="hint">気になるアイテムをタップしてね</p>
+        </div>
+        <div class="folio"><span>CHAPTER 01</span><span>04</span></div>
+      </section>
+
+      <!-- 5 items -->
+      <section class="page" data-title="アイテム図鑑">
+        <div class="inner">
+          <div class="eyebrow">Item list</div>
+          <h2 class="h2" style="margin-bottom:4cqw">アイテム図鑑</h2>
+          <div class="items">
+            <button class="item" data-item="tops"><div class="ic"><img src="img/icon_tops.svg" alt=""></div><div class="cat">Tops</div><div class="nm">ハートのピンクスウェット</div></button>
+            <button class="item" data-item="bottoms"><div class="ic"><img src="img/icon_bottoms.svg" alt=""></div><div class="cat">Bottoms</div><div class="nm">手刺繍のデニム</div></button>
+            <button class="item" data-item="shoes"><div class="ic"><img src="img/icon_shoes.svg" alt=""></div><div class="cat">Shoes</div><div class="nm">はじめての衝動買いスニーカー</div></button>
+            <button class="item" data-item="acc"><div class="ic"><img src="img/icon_acc.svg" alt=""></div><div class="cat">Accessory</div><div class="nm">恋愛運ブレスレット</div></button>
+            <button class="item soon" data-soon="1"><div class="txt"><div class="cat">Outer</div><div class="nm">次の思い出アイテム、準備中…</div></div><span class="chip">coming soon</span></button>
+          </div>
+        </div>
+        <div class="folio"><span>CHAPTER 01</span><span>05</span></div>
+      </section>
+
+      <!-- 6-8 coming soon -->
+      <section class="page soonpage" data-title="充光館編">
+        <div class="inner">
+          <div class="eyebrow">Chapter 02</div>
+          <h2>充光館編</h2>
+          <div class="sil"><div class="arch"></div><img src="img/character.svg" alt=""></div>
+          <div class="cs">Coming soon</div>
+          <p>あなたの“思い出アイテム”が<br>次のページに載るかも。</p>
+        </div>
+        <div class="folio"><span>KINUGASA STYLE BOOK</span><span>06</span></div>
+      </section>
+      <section class="page soonpage" data-title="存心館編">
+        <div class="inner">
+          <div class="eyebrow">Chapter 03</div>
+          <h2>存心館編</h2>
+          <div class="sil"><div class="arch"></div><img src="img/character.svg" alt="" style="transform:translateX(-50%) scaleX(-1)"></div>
+          <div class="cs">Coming soon</div>
+          <p>衣笠キャンパスのあちこちで、<br>スタイルブックは続いていきます。</p>
+        </div>
+        <div class="folio"><span>KINUGASA STYLE BOOK</span><span>07</span></div>
+      </section>
+      <section class="page soonpage" data-title="図書館編">
+        <div class="inner">
+          <div class="eyebrow">Chapter 04</div>
+          <h2>図書館編</h2>
+          <div class="sil"><div class="arch"></div><img src="img/character.svg" alt=""></div>
+          <div class="cs">Coming soon</div>
+          <p>次はだれの、どんな思い出？<br>おたのしみに。</p>
+        </div>
+        <div class="folio"><span>KINUGASA STYLE BOOK</span><span>08</span></div>
+      </section>
+
+      <!-- 9 back -->
+      <section class="page back" data-title="裏表紙">
+        <div class="inner">
+          <div class="eyebrow">To be continued…</div>
+          <h2>「衣」笠スタイルブック<br>Vol.01 中央広場編</h2>
+          <div class="qr"><img src="img/qr.png" alt="このスタイルブックのQRコード"></div>
+          <p>スマホで読みこんで、友だちにもシェアしてね。<br>【特番】衣笠クローゼットへおいでやす<br>制作：チーム サランヘ</p>
+          <button class="again" data-go="0">↺ 表紙にもどる</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <nav class="nav">
+    <button class="px" id="prev" aria-label="前のページ">◀</button>
+    <button class="px" id="tocBtn">目次</button>
+    <div class="count" id="count">表紙</div>
+    <button class="px" id="next" aria-label="次のページ">▶</button>
+  </nav>
+</div>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="win" role="dialog" aria-modal="true" aria-labelledby="mName">
+    <div class="grab"></div>
+    <div class="body">
+      <button class="x" id="mClose" aria-label="閉じる">✕</button>
+      <div class="visual"><span class="no" id="mNo"></span><img id="mIcon" src="" alt=""></div>
+      <div class="cat" id="mCat"></div>
+      <h3 id="mName"></h3>
+      <ul class="stats" id="mStats"></ul>
+      <div class="story" id="mStory"></div>
+    </div>
+    <div class="foot">
+      <button id="mClose2">閉じる</button>
+      <button class="next" id="mNext">次のアイテム →</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const ITEMS = {
+  tops: {
+    cat: 'Tops', name: 'ハートのピンクスウェット', icon: 'img/icon_tops.svg',
+    stats: [['着はじめ', '高一のころ'], ['思い入れ', '★★★★★'], ['ラフさ', '★★★★★']],
+    story: '高一ぐらいの時から着ていて、ピンクが好きなのとラフに着れるところが個人的なポイントです！\n\n受験や試験の時によく着ているので、思い入れがとっても強い服です！'
+  },
+  bottoms: {
+    cat: 'Bottoms', name: '手刺繍のデニム', icon: 'img/icon_bottoms.svg',
+    stats: [['うまれ', '春セメの授業'], ['手づくり度', '100%'], ['世界に', '1本だけ']],
+    story: 'デザイン・アート学部の必修授業、春セメスターの英語のなかで作成したボトムス。\n\nポケットや裾に、花や蝶の刺繍がちりばめられています。'
+  },
+  shoes: {
+    cat: 'Shoes', name: 'はじめての衝動買いスニーカー', icon: 'img/icon_shoes.svg',
+    stats: [['購入', '1年前くらい'], ['衝動買い', '人生初'], ['ときめき', '★★★★★']],
+    story: '1年前くらいに購入。\n人生で初めて衝動買いした靴。'
+  },
+  acc: {
+    cat: 'Accessory', name: '恋愛運ブレスレット', icon: 'img/icon_acc.svg',
+    stats: [['恋愛運', '？？？'], ['おじさん運', '★★★★★'], ['ビール', '無料']],
+    story: 'このブレスレットは、恋愛運が良くなると聞いて買いました。\n\nある日、これをつけて居酒屋に行きました。そこで、勇気を出してかわいい女性に声をかけましたが、彼氏がいました。\n\n結局、隣にいたおじさんと仲良くなって、ビールまでおごってもらいました。\n\n恋愛運が良くなると思って買ったんですが、なぜかおじさんにモテました。\n\nまあ、ビールが無料で飲めたので、買ってよかったと思います。'
+  }
+};
+const ORDER = ['tops', 'bottoms', 'shoes', 'acc'];
+
+const pages = [...document.querySelectorAll('.page')];
+const N = pages.length;
+let cur = 0, busy = false;
+const $ = id => document.getElementById(id);
+
+function render() {
+  pages.forEach((p, i) => {
+    p.classList.toggle('flipped', i < cur);
+    p.style.zIndex = i < cur ? 100 + i : N - i;
+  });
+  $('prev').disabled = cur === 0;
+  $('next').disabled = cur === N - 1;
+  const t = pages[cur].dataset.title;
+  $('count').textContent = (cur === 0 || cur === N - 1) ? t : `P.${cur} ／ ${t}`;
+  history.replaceState(null, '', cur ? '#p' + cur : location.pathname);
+}
+function go(n) {
+  n = Math.max(0, Math.min(N - 1, n));
+  if (n === cur || busy) return;
+  const dir = n > cur ? 1 : -1;
+  const steps = Math.abs(n - cur);
+  if (steps === 1) { cur = n; render(); return; }
+  busy = true;
+  let k = 0;
+  const tick = () => {
+    cur += dir; render(); k++;
+    if (k < steps) setTimeout(tick, 110); else setTimeout(() => busy = false, 200);
+  };
+  tick();
+}
+$('prev').onclick = () => go(cur - 1);
+$('next').onclick = () => go(cur + 1);
+$('tocBtn').onclick = () => go(2);
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', e => {
+  e.stopPropagation();
+  const n = +b.dataset.go;
+  if (b.classList.contains('soon')) toast('Coming soon… 準備中のページです');
+  go(n);
+}));
+
+/* tap page edges / swipe */
+const book = $('book');
+book.addEventListener('click', e => {
+  if (e.target.closest('button')) return;
+  const r = book.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width;
+  if (cur === 0) return go(1);
+  if (x > .62) go(cur + 1); else if (x < .38) go(cur - 1);
+});
+let sx = null, sy = 0;
+book.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+book.addEventListener('touchend', e => {
+  if (sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { go(cur + (dx < 0 ? 1 : -1)); e.preventDefault(); }
+  sx = null;
+});
+document.addEventListener('keydown', e => {
+  if (modal.classList.contains('open')) { if (e.key === 'Escape') closeItem(); return; }
+  if (e.key === 'ArrowRight' || e.key === ' ') go(cur + 1);
+  if (e.key === 'ArrowLeft') go(cur - 1);
+});
+
+/* item modal */
+const modal = $('modal');
+let curItem = null;
+function openItem(key) {
+  const it = ITEMS[key]; curItem = key;
+  $('mIcon').src = it.icon; $('mCat').textContent = it.cat; $('mName').textContent = it.name;
+  $('mStats').innerHTML = it.stats.map(([k, v]) => `<li>${k}<b>${v}</b></li>`).join('');
+  $('mNo').textContent = 'No.0' + (ORDER.indexOf(key) + 1);
+  $('mStory').textContent = it.story;
+  modal.querySelector('.body').scrollTop = 0;
+  modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
+}
+function closeItem() { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); }
+document.querySelectorAll('[data-item]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openItem(b.dataset.item); }));
+document.querySelectorAll('[data-soon]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toast('アウター枠は Coming soon…'); }));
+$('mClose').onclick = $('mClose2').onclick = closeItem;
+modal.addEventListener('click', e => { if (e.target === modal) closeItem(); });
+$('mNext').onclick = () => openItem(ORDER[(ORDER.indexOf(curItem) + 1) % ORDER.length]);
+
+let tt;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 1600); }
+
+/* deep link #p4 */
+const m = location.hash.match(/^#p(\d+)$/);
+if (m) cur = Math.min(N - 1, +m[1]);
+pages.forEach(p => p.style.transition = 'none');
+render();
+requestAnimationFrame(() => requestAnimationFrame(() => pages.forEach(p => p.style.transition = '')));
+</script>
+</body>
+</html>
