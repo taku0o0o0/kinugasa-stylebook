@@ -154,8 +154,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* nav */
 .nav{display:flex;align-items:center;gap:8px;width:min(94vw, calc((100dvh - 86px) * .68))}
 .nav{justify-content:space-between;font-family:"Cormorant Garamond",serif;font-style:italic;font-variant-numeric:lining-nums}
-.nav button{font-size:15px;color:var(--ink);padding:8px 4px;letter-spacing:.02em;border-bottom:1px solid transparent;transition:opacity .2s}
-.nav button:hover{border-bottom-color:var(--ink)}
+.nav button{font-size:15px;color:var(--ink);letter-spacing:.02em;transition:transform .1s,opacity .2s}
+.nav #prev,.nav #next{height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--ink);background:var(--paper)}
+.nav #next{background:var(--ink);color:var(--paper)}
+.nav #prev:active,.nav #next:active{transform:scale(.95)}
+.nav .mid button{padding:8px 2px}
 .nav button:disabled{opacity:0;pointer-events:none}
 .nav .mid{display:flex;align-items:baseline;gap:10px}
 .nav .mid button{font-size:13px;color:var(--ink2)}
