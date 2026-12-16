@@ -170,8 +170,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .win .grab{width:40px;height:4px;border-radius:9px;background:var(--line);margin:10px auto 0}
 .win .x{z-index:3;position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:#fff;font-size:15px;box-shadow:0 1px 4px rgba(60,40,30,.15)}
 .win .body{padding:14px 22px 8px;overflow:auto;-webkit-overflow-scrolling:touch;position:relative}
-.win .visual{background:#fff;border-radius:4px;display:grid;place-items:center;height:min(170px,24dvh);margin:6px 0 16px;position:relative}
-.win .visual img{height:min(126px,18dvh);width:auto}
+.win .visual{background:radial-gradient(ellipse at 50% 40%,#fff 30%,#f3ebe2);border-radius:4px;height:min(310px,40dvh);margin:6px 0 16px;position:relative;overflow:hidden}
+.gal{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 100%;height:100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:22px 22px 30px}
+.gal img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(60,40,30,.2))}
+.gdots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:7px;pointer-events:none}
+.gdots i{width:6px;height:6px;border-radius:50%;background:#d9cdbd;transition:background .2s}
+.gdots i.on{background:var(--roseD)}
+.gnote{position:absolute;right:12px;top:9px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:13px;color:var(--ink2)}
+.win .fac{display:inline-block;font-size:12px;letter-spacing:.06em;border:1px solid var(--roseD);color:var(--roseD);border-radius:99px;padding:2px 10px;margin:-4px 0 12px}
+.item .fac{font-size:2.5cqw;color:var(--ink2);margin-top:.3cqw}
 .win .visual .no{position:absolute;left:12px;top:8px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;color:var(--ink2)}
 .win .cat{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:var(--roseD)}
 .win h3{font-family:"Shippori Mincho B1",serif;font-weight:500;font-size:22px;line-height:1.4;margin:2px 0 12px}
@@ -292,10 +301,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
           <div class="eyebrow">Item list</div>
           <h2 class="h2" style="margin-bottom:4cqw">アイテム図鑑</h2>
           <div class="items">
-            <button class="item" data-item="tops"><div class="ic"><img src="img/icon_tops.svg" alt=""></div><div class="cat">Tops</div><div class="nm">ハートのピンクスウェット</div></button>
-            <button class="item" data-item="bottoms"><div class="ic"><img src="img/icon_bottoms.svg" alt=""></div><div class="cat">Bottoms</div><div class="nm">手刺繍のデニム</div></button>
-            <button class="item" data-item="shoes"><div class="ic"><img src="img/icon_shoes.svg" alt=""></div><div class="cat">Shoes</div><div class="nm">はじめての衝動買いスニーカー</div></button>
-            <button class="item" data-item="acc"><div class="ic"><img src="img/icon_acc.svg" alt=""></div><div class="cat">Accessory</div><div class="nm">恋愛運ブレスレット</div></button>
+            <button class="item" data-item="tops"><div class="ic"><img src="img/icon_tops.svg" alt=""></div><div class="cat">Tops</div><div class="nm">ハートのピンクスウェット</div><div class="fac">国際関係学部</div></button>
+            <button class="item" data-item="bottoms"><div class="ic"><img src="img/icon_bottoms.svg" alt=""></div><div class="cat">Bottoms</div><div class="nm">手刺繍のデニム</div><div class="fac">デザイン・アート学部</div></button>
+            <button class="item" data-item="shoes"><div class="ic"><img src="img/icon_shoes.svg" alt=""></div><div class="cat">Shoes</div><div class="nm">はじめての衝動買いスニーカー</div><div class="fac">法学部</div></button>
+            <button class="item" data-item="acc"><div class="ic"><img src="img/icon_acc.svg" alt=""></div><div class="cat">Accessory</div><div class="nm">恋愛運ブレスレット</div><div class="fac">国際関係学部</div></button>
             <button class="item soon" data-soon="1"><div class="txt"><div class="cat">Outer</div><div class="nm">次の思い出アイテム、準備中…</div></div><span class="chip">coming soon</span></button>
           </div>
         </div>
@@ -360,9 +369,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="grab"></div>
     <div class="body">
       <button class="x" id="mClose" aria-label="閉じる">✕</button>
-      <div class="visual"><span class="no" id="mNo"></span><img id="mIcon" src="" alt=""></div>
+      <div class="visual"><span class="no" id="mNo"></span><span class="gnote" id="mNote"></span><div class="gal" id="mGal"></div><div class="gdots" id="mDots"></div></div>
       <div class="cat" id="mCat"></div>
       <h3 id="mName"></h3>
+      <div class="fac" id="mFac"></div>
       <ul class="stats" id="mStats"></ul>
       <div class="story" id="mStory"></div>
     </div>
@@ -377,22 +387,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <script>
 const ITEMS = {
   tops: {
-    cat: 'Tops', name: 'ハートのピンクスウェット', icon: 'img/icon_tops.svg',
+    cat: 'Tops', name: 'ハートのピンクスウェット', icon: 'img/icon_tops.svg', fac: '国際関係学部', photos: ['tops1'],
     stats: [['着はじめ', '高一のころ'], ['思い入れ', '★★★★★'], ['ラフさ', '★★★★★']],
     story: '高一ぐらいの時から着ていて、ピンクが好きなのとラフに着れるところが個人的なポイントです！\n\n受験や試験の時によく着ているので、思い入れがとっても強い服です！'
   },
   bottoms: {
-    cat: 'Bottoms', name: '手刺繍のデニム', icon: 'img/icon_bottoms.svg',
+    cat: 'Bottoms', name: '手刺繍のデニム', icon: 'img/icon_bottoms.svg', fac: 'デザイン・アート学部', photos: ['bottoms1', 'bottoms2', 'bottoms3', 'bottoms4'],
     stats: [['うまれ', '春セメの授業'], ['手づくり度', '100%'], ['世界に', '1本だけ']],
     story: 'デザイン・アート学部の必修授業、春セメスターの英語のなかで作成したボトムス。\n\nポケットや裾に、花や蝶の刺繍がちりばめられています。'
   },
   shoes: {
-    cat: 'Shoes', name: 'はじめての衝動買いスニーカー', icon: 'img/icon_shoes.svg',
+    cat: 'Shoes', name: 'はじめての衝動買いスニーカー', icon: 'img/icon_shoes.svg', fac: '法学部', photos: ['shoes1', 'shoes2'],
     stats: [['購入', '1年前くらい'], ['衝動買い', '人生初'], ['ときめき', '★★★★★']],
     story: '1年前くらいに購入。\n人生で初めて衝動買いした靴。'
   },
   acc: {
-    cat: 'Accessory', name: '恋愛運ブレスレット', icon: 'img/icon_acc.svg',
+    cat: 'Accessory', name: '恋愛運ブレスレット', icon: 'img/icon_acc.svg', fac: '国際関係学部', photos: ['acc1'],
     stats: [['恋愛運', '？？？'], ['おじさん運', '★★★★★'], ['ビール', '無料']],
     story: 'このブレスレットは、恋愛運が良くなると聞いて買いました。\n\nある日、これをつけて居酒屋に行きました。そこで、勇気を出してかわいい女性に声をかけましたが、彼氏がいました。\n\n結局、隣にいたおじさんと仲良くなって、ビールまでおごってもらいました。\n\n恋愛運が良くなると思って買ったんですが、なぜかおじさんにモテました。\n\nまあ、ビールが無料で飲めたので、買ってよかったと思います。'
   }
@@ -466,7 +476,13 @@ const modal = $('modal');
 let curItem = null;
 function openItem(key) {
   const it = ITEMS[key]; curItem = key;
-  $('mIcon').src = it.icon; $('mCat').textContent = it.cat; $('mName').textContent = it.name;
+  $('mCat').textContent = it.cat; $('mName').textContent = it.name;
+  $('mFac').textContent = it.fac + 'の学生のアイテム';
+  const gal = $('mGal');
+  gal.innerHTML = it.photos.map(p => `<figure><img src="img/photo/${p}.webp" alt="${it.name}の写真"></figure>`).join('');
+  gal.scrollLeft = 0;
+  $('mDots').innerHTML = it.photos.length > 1 ? it.photos.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('') : '';
+  $('mNote').textContent = it.photos.length > 1 ? 'swipe →' : '';
   $('mStats').innerHTML = it.stats.map(([k, v]) => `<li>${k}<b>${v}</b></li>`).join('');
   $('mNo').textContent = 'No.0' + (ORDER.indexOf(key) + 1);
   $('mStory').textContent = it.story;
@@ -478,6 +494,11 @@ document.querySelectorAll('[data-item]').forEach(b => b.addEventListener('click'
 document.querySelectorAll('[data-soon]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toast('アウター枠は Coming soon…'); }));
 $('mClose').onclick = $('mClose2').onclick = closeItem;
 modal.addEventListener('click', e => { if (e.target === modal) closeItem(); });
+$('mGal').addEventListener('scroll', () => {
+  const g = $('mGal'), i = Math.round(g.scrollLeft / g.clientWidth);
+  [...$('mDots').children].forEach((d, j) => d.classList.toggle('on', i === j));
+  if (i > 0) $('mNote').textContent = '';
+}, { passive: true });
 $('mNext').onclick = () => openItem(ORDER[(ORDER.indexOf(curItem) + 1) % ORDER.length]);
 
 let tt;
